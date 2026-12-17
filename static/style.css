@@ -1,0 +1,88 @@
+/* Look of the project presentation: white page, sage band, deep-green serif titles,
+   rounded mint cards. Colors match .streamlit/config.toml. */
+
+:root {
+  --ckd-band: #65b4a2;
+  --ckd-green: #166c59;
+  --ckd-green-dark: #0c2c25;
+  --ckd-mint: #b3dcd3;
+  --ckd-mint-light: #e3f2ef;
+}
+
+/* Sage band across the top, like every slide. */
+header[data-testid="stHeader"] {
+  border-top: 12px solid var(--ckd-band);
+}
+
+h1, h2, h3, h4 {
+  color: var(--ckd-green) !important;
+}
+
+[data-testid="stMainBlockContainer"] h1 {
+  text-align: center;
+}
+
+/* st.container(key="card_...") renders as a mint card. */
+[class*="st-key-card"] {
+  background: var(--ckd-mint-light);
+  border-radius: 24px;
+  padding: 1.4rem 1.6rem;
+}
+
+[class*="st-key-card-strong"] {
+  background: var(--ckd-mint);
+}
+
+/* Predicted class shown large inside the result card. */
+.ckd-label {
+  font-family: "Playfair Display", serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--ckd-green);
+  line-height: 1.1;
+}
+
+.ckd-caption {
+  color: var(--ckd-green);
+  font-size: 0.95rem;
+}
+
+.ckd-tagline {
+  text-align: center;
+  color: var(--ckd-green);
+  font-family: "Playfair Display", serif;
+  font-size: 1.25rem;
+  margin-top: -0.5rem;
+}
+
+/* Centered logo on the home and login pages. */
+.ckd-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.ckd-logo img {
+  width: 190px;
+  height: 190px;
+}
+
+/* Larger logo in the sidebar. */
+img[data-testid="stSidebarLogo"] {
+  height: 3.5rem;
+  max-height: 3.5rem;
+  margin-top: 1rem;
+}
+
+/* Metrics read like the stat boxes of the dataset slide. */
+[data-testid="stMetricValue"] {
+  font-family: "Playfair Display", serif;
+  color: var(--ckd-green);
+  white-space: normal;
+}
+
+[data-testid="stMetricValue"] > div {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}

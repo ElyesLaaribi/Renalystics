@@ -1,0 +1,39 @@
+# Colors and fonts taken from the project presentation
+# ("Vert Bleu Minimaliste Rapport Présentation.pdf").
+
+[server]
+# Serves static/ (logo, fonts) locally. No external font or CDN calls.
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#166c59"            # deep green: titles, buttons
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#e3f2ef" # light mint: sidebar, inputs
+textColor = "#0c2c25"
+linkColor = "#166c59"
+borderColor = "#b3dcd3"
+baseRadius = "12px"
+font = "Open Sans, sans-serif"
+headingFont = "Playfair Display, serif"
+headingFontWeights = [700, 700, 600, 600, 600, 600]
+
+[[theme.fontFaces]]
+family = "Playfair Display"
+url = "app/static/fonts/PlayfairDisplay.ttf"
+weight = "400 900"
+
+[[theme.fontFaces]]
+family = "Open Sans"
+url = "app/static/fonts/OpenSans.ttf"
+weight = "300 800"
+
+[theme.sidebar]
+backgroundColor = "#e3f2ef"
+
+[client]
+# Hides the "Deploy" button; the app only runs locally.
+toolbarMode = "viewer"

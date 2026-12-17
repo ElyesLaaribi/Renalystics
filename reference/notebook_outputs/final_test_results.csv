@@ -1,0 +1,4 @@
+Model,Test Accuracy,Test Precision CKD,Test Recall CKD,Test F1 CKD,Test ROC-AUC
+Random Forest,1.0,1.0,1.0,1.0,1.0
+XGBoost,1.0,1.0,1.0,1.0,1.0
+Logistic Regression,0.975,1.0,0.96,0.9795918367346939,0.9993333333333333

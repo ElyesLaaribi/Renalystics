@@ -1,0 +1,4 @@
+Model,Best CV CKD Recall,Best Parameters
+Random Forest,1.0,"{'classifier__max_depth': None, 'classifier__max_features': 'sqrt', 'classifier__min_samples_leaf': 1, 'classifier__n_estimators': 200}"
+XGBoost,0.9949999999999999,"{'classifier__learning_rate': 0.03, 'classifier__max_depth': 2, 'classifier__n_estimators': 200, 'classifier__subsample': 1.0}"
+Logistic Regression,0.9949999999999999,{'classifier__C': 10}
