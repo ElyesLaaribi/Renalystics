@@ -23,7 +23,6 @@ if doctor:
         st.Page("pages/home.py", title="Accueil", default=True),
         st.Page("pages/assessment.py", title="Nouvelle évaluation"),
         st.Page("pages/history.py", title="Historique"),
-        st.Page("pages/about.py", title="À propos du modèle"),
     ]
 else:
     pages = [st.Page(login_form, title="Connexion", default=True)]

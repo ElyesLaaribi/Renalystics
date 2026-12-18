@@ -11,7 +11,7 @@ from db.repository import UserExistsError
 from services.auth import authenticate, create_user
 from tests.conftest import TEST_DOCTOR, TEST_PASSWORD, app_path
 
-PROTECTED_PAGES = ("pages/home.py", "pages/assessment.py", "pages/history.py", "pages/about.py")
+PROTECTED_PAGES = ("pages/home.py", "pages/assessment.py", "pages/history.py")
 
 
 def test_fresh_database_has_no_accounts(engine):

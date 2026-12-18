@@ -1,0 +1,41 @@
+id,category,description,expected_status,expected_errors,patient_id,age,bp,sg,al,su,rbc,pc,pcc,ba,bgr,bu,sc,sod,pot,hemo,pcv,wbcc,rbcc,htn,dm,cad,appet,pe,ane
+T01,normal,"Complete, consistent fictional profile (24 fields)",accepted,,FICTIF-T01,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,1.1,140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T02,normal,Complete fictional profile with kidney-related abnormalities,accepted,,FICTIF-T02,63,90,1.01,3,1,abnormal,abnormal,present,notpresent,210,85,4.5,131,5.4,9.1,28,9800,3.4,yes,yes,no,poor,yes,yes
+T03,missing,Serum creatinine empty (required by project rule),rejected,sc:required,FICTIF-T03,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,,140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T04,missing,"Hemoglobin, specific gravity and albumin empty",rejected,hemo:required;sg:required;al:required,FICTIF-T04,54,80,,,0,normal,normal,notpresent,notpresent,110,28,1.1,140,4.2,,42,7600,5.0,no,no,no,good,no,no
+T05,missing,One optional field empty (age),accepted,,FICTIF-T05,,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,1.1,140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T06,missing,"Several lab results empty (bgr, bu, sod, pot, pcv, wbcc, rbcc)",accepted,,FICTIF-T06,54,80,1.02,0,0,normal,normal,notpresent,notpresent,,,1.1,,,14.5,,,,no,no,no,good,no,no
+T07,missing,Only the four required fields filled (20 empty),accepted,,FICTIF-T07,,,1.02,0,,,,,,,,1.1,,,14.5,,,,,,,,,
+T08,missing,All fields empty,rejected,sc:required;hemo:required;sg:required;al:required,FICTIF-T08,,,,,,,,,,,,,,,,,,,,,,,,
+T09,missing,Patient ID empty,rejected,patient_id:required,,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,1.1,140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T10,invalid,Negative age,rejected,age:negative,FICTIF-T10,-5,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,1.1,140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T11,invalid,Text in blood pressure,rejected,bp:non_numeric,FICTIF-T11,54,abc,1.02,0,0,normal,normal,notpresent,notpresent,110,28,1.1,140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T12,invalid,Unit typed in hemoglobin field,rejected,hemo:non_numeric,FICTIF-T12,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,1.1,140,4.2,12 g/dL,42,7600,5.0,no,no,no,good,no,no
+T13,invalid,Text 'nan' in creatinine must not bypass the required rule,rejected,sc:non_numeric,FICTIF-T13,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,nan,140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T14,invalid,Text 'inf' in creatinine,rejected,sc:non_numeric,FICTIF-T14,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,inf,140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T15,invalid,Age 150 (outside configured limits),rejected,age:out_of_range,FICTIF-T15,150,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,1.1,140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T16,invalid,Negative potassium,rejected,pot:negative,FICTIF-T16,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,1.1,140,-4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T17,unknown,Unknown category 'oui' for hypertension,rejected,htn:invalid_choice,FICTIF-T17,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,1.1,140,4.2,14.5,42,7600,5.0,oui,no,no,good,no,no
+T18,unknown,Specific gravity 1.030 (not a listed value),rejected,sg:invalid_choice,FICTIF-T18,54,80,1.03,0,0,normal,normal,notpresent,notpresent,110,28,1.1,140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T19,unknown,Albumin 6 (scale is 0 to 5),rejected,al:invalid_choice,FICTIF-T19,54,80,1.02,6,0,normal,normal,notpresent,notpresent,110,28,1.1,140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T20,unknown,Albumin 2.5 (not an integer level),rejected,al:invalid_choice,FICTIF-T20,54,80,1.02,2.5,0,normal,normal,notpresent,notpresent,110,28,1.1,140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T21,unknown,Upper-case 'NORMAL' for red blood cells,rejected,rbc:invalid_choice,FICTIF-T21,54,80,1.02,0,0,NORMAL,normal,notpresent,notpresent,110,28,1.1,140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T22,format,"Decimal comma in creatinine ('1,2') is read as 1.2",accepted,,FICTIF-T22,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,"1,2",140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T23,perturbed,T01 with every continuous value +5%,accepted,,FICTIF-T23,56.7,84.0,1.02,0,0,normal,normal,notpresent,notpresent,115.5,29.4,1.155,147.0,4.41,15.225,44.1,7980.0,5.25,no,no,no,good,no,no
+T24,perturbed,T01 with every continuous value -5%,accepted,,FICTIF-T24,51.3,76.0,1.02,0,0,normal,normal,notpresent,notpresent,104.5,26.6,1.045,133.0,3.99,13.775,39.9,7220.0,4.75,no,no,no,good,no,no
+T25,perturbed,T02 with every continuous value +5%,accepted,,FICTIF-T25,66.15,94.5,1.01,3,1,abnormal,abnormal,present,notpresent,220.5,89.25,4.725,137.55,5.67,9.555,29.4,10290.0,3.57,yes,yes,no,poor,yes,yes
+T26,perturbed,T02 with every continuous value -5%,accepted,,FICTIF-T26,59.85,85.5,1.01,3,1,abnormal,abnormal,present,notpresent,199.5,80.75,4.275,124.45,5.13,8.645,26.6,9310.0,3.23,yes,yes,no,poor,yes,yes
+T27,outlier,Creatinine at configured maximum (76),accepted,,FICTIF-T27,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,76,140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T28,outlier,Creatinine just above configured maximum (76.1),rejected,sc:out_of_range,FICTIF-T28,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,76.1,140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T29,outlier,Creatinine at configured minimum (0.4),accepted,,FICTIF-T29,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,0.4,140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T30,outlier,Creatinine just below configured minimum (0.3),rejected,sc:out_of_range,FICTIF-T30,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,0.3,140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T31,outlier,Sodium 4.5 accepted by limits although implausible (review limits),accepted,,FICTIF-T31,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,1.1,4.5,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T32,outlier,Potassium 47 accepted by limits although implausible (review limits),accepted,,FICTIF-T32,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,1.1,140,47,14.5,42,7600,5.0,no,no,no,good,no,no
+T33,outlier,White cells 30000 (above observed maximum),rejected,wbcc:out_of_range,FICTIF-T33,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,1.1,140,4.2,14.5,42,30000,5.0,no,no,no,good,no,no
+T34,edge,"Very high creatinine, everything else unremarkable",accepted,,FICTIF-T34,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,15,140,4.2,14.5,42,7600,5.0,no,no,no,good,no,no
+T35,edge,Anemia 'no' with hemoglobin 6 (contradictory),accepted,,FICTIF-T35,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,1.1,140,4.2,6,20,7600,5.0,no,no,no,good,no,no
+T36,edge,Anemia 'yes' with hemoglobin 16 (contradictory),accepted,,FICTIF-T36,54,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,1.1,140,4.2,16,42,7600,5.0,no,no,no,good,no,yes
+T37,edge,Child (age 5) with hypertension and diabetes,accepted,,FICTIF-T37,5,80,1.02,0,0,normal,normal,notpresent,notpresent,110,28,1.1,140,4.2,14.5,42,7600,5.0,yes,yes,no,good,no,no
+T38,edge,"Normal labs but albumin 4, edema and poor appetite",accepted,,FICTIF-T38,54,80,1.02,4,0,normal,normal,notpresent,notpresent,110,28,1.1,140,4.2,14.5,42,7600,5.0,no,no,no,poor,yes,no
+T39,edge,Abnormal labs but no history or symptoms recorded,accepted,,FICTIF-T39,63,90,1.01,3,1,abnormal,abnormal,present,notpresent,210,85,4.5,131,5.4,9.1,28,9800,3.4,no,no,no,good,no,no
+T40,edge,"Only required fields, all at CKD-like values",accepted,,FICTIF-T40,,,1.01,3,,,,,,,,4.5,,,9.1,,,,,,,,,

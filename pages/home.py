@@ -7,7 +7,6 @@ from pages._common import centered_logo, require_login
 PAGES = (
     ("pages/assessment.py", "Nouvelle évaluation", "Saisir les données d'un patient et obtenir la prédiction du modèle."),
     ("pages/history.py", "Historique", "Retrouver les évaluations passées et l'évolution de la créatinine et de l'hémoglobine."),
-    ("pages/about.py", "À propos", "Données, limites et métriques du modèle Random Forest."),
 )
 
 require_login()

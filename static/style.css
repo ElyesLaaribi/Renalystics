@@ -67,7 +67,23 @@ h1, h2, h3, h4 {
   height: 190px;
 }
 
-/* Larger logo in the sidebar. */
+/* Larger logo, centered in the sidebar header; the collapse arrow stays on the right. */
+[data-testid="stSidebarHeader"] {
+  position: relative;
+  justify-content: center;
+}
+
+[data-testid="stSidebarHeader"] > div:first-child {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+[data-testid="stSidebarCollapseButton"] {
+  position: absolute;
+  right: 1rem;
+}
+
 img[data-testid="stSidebarLogo"] {
   height: 3.5rem;
   max-height: 3.5rem;

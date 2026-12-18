@@ -40,12 +40,6 @@ def test_history_page_without_records(database_url):
     assert "Aucune évaluation enregistrée." in [block.value for block in app.markdown]
 
 
-def test_about_page_shows_notebook_metrics(database_url):
-    app = _logged_in("pages/about.py")
-    assert not app.exception
-    assert len(app.dataframe) == 3
-
-
 def _load_script():
     spec = importlib.util.spec_from_file_location("create_user", app_path("scripts/create_user.py"))
     module = importlib.util.module_from_spec(spec)

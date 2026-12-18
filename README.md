@@ -3,7 +3,7 @@
 Academic decision-support project. A doctor enters pseudonymous patient data and a
 pre-trained scikit-learn pipeline predicts `CKD` or `NOT CKD`.
 
-This is not a medical device; the limitations are listed on the "À propos du modèle" page.
+This is not a medical device. The PDF report carries the disclaimer.
 
 Use fictional patient data only.
 
@@ -54,7 +54,6 @@ Pages:
   project choice, not a clinical rule). The result shows the predicted class,
   the model probability, missing fields, the main SHAP factors and a PDF report.
 - **Historique**: past assessments per patient, with creatinine and hemoglobin charts.
-- **À propos du modèle**: dataset, limitations and the metrics exported by the notebook.
 
 ## Tests
 

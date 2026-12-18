@@ -95,7 +95,7 @@ Show French choices in the interface, but send the English values above to the m
 8. **PDF report:** inputs, result, date, doctor, model name and disclaimer.
 9. **About the model:** dataset (UCI, 400 records), limitations, and metrics copied from the notebook outputs. If outputs are absent, show "non disponible".
 
-Branding: the app is named **Renalystics** and uses `static/logo.png`. Colors and fonts follow the project presentation (see `.streamlit/config.toml` and `static/style.css`). The former disclaimer banner was removed at the team's request on 2026-12-17; the model limitations stay on the "À propos du modèle" page.
+Branding: the app is named **Renalystics** and uses `static/logo.png`. Colors and fonts follow the project presentation (see `.streamlit/config.toml` and `static/style.css`). The former disclaimer banner was removed at the team's request on 2026-12-17, and the "À propos du modèle" page (feature 9) on 2026-12-18; the PDF report keeps the disclaimer.
 
 ## Structure
 

@@ -46,12 +46,15 @@ def _parse_number(value):
     if isinstance(value, bool):
         return None
     if isinstance(value, (int, float)):
-        return float(value)
-    text = str(value).strip().replace(",", ".")
-    try:
-        return float(text)
-    except ValueError:
-        return None
+        number = float(value)
+    else:
+        text = str(value).strip().replace(",", ".")
+        try:
+            number = float(text)
+        except ValueError:
+            return None
+    # "nan" and "inf" parse as floats but are not usable entries.
+    return number if np.isfinite(number) else None
 
 
 def _choice_match(field_name: str, number: float):
