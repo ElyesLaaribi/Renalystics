@@ -65,7 +65,6 @@ def login_form() -> None:
                 username = st.text_input("Identifiant")
                 password = st.text_input("Mot de passe", type="password")
                 submitted = st.form_submit_button("Se connecter", type="primary", width="stretch")
-            st.caption("Les comptes sont créés par l'administrateur avec `scripts/create_user.py`.")
     if submitted:
         if authenticate(get_engine(), username, password):
             st.session_state[SESSION_USER] = username.strip()
